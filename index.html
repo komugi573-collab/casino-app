@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIDPACK</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f2;--ink:#132a2e;--card:#fff;--line:#b9cbc9;--go:#08706b;--tape:#eca400}
+@media(prefers-color-scheme:dark){:root{--bg:#102023;--ink:#e6efed;--card:#182d31;--line:#3a5458;--go:#2a8f88}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+h1{font-stretch:condensed;font-size:2rem;margin:8px 0}label{display:block;margin:10px 0}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+input,select,textarea{display:block;width:100%}button{cursor:pointer}button:disabled{opacity:.5}#go{background:var(--go);color:#fff;width:100%;font-weight:600}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}a{color:inherit}.row{display:flex;flex-wrap:wrap;gap:6px}.row>label{flex:1;min-width:130px}
+ul,ol{list-style:none;padding:0}li{display:flex;gap:10px;align-items:center;margin:10px 0}li img{width:96px;border-radius:4px}#choices img{width:44px;border-radius:50%}
+li p{margin:2px 0 6px;font-size:.85rem}li>div{min-width:0;overflow-wrap:anywhere}
+#tape{display:flex;height:22px;border:2px solid var(--ink);border-radius:4px;overflow:hidden}#tape i{background:var(--tape);border-right:2px solid var(--ink)}
+</style>
+<h1>VIDPACK</h1>
+<form id="form">
+<label>Канал: название, @handle или ссылка<input id="author" required list="history" autocomplete="off"></label><datalist id="history"></datalist>
+<div class="row"><label>Опубликовано с<input type="date" id="from"></label><label>по<input type="date" id="to"></label></div>
+<label>Длительность, минут<input type="number" id="minutes" value="60" min="1" max="600" required list="presets"></label>
+<datalist id="presets"><option value="15"><option value="30"><option value="60"><option value="90"><option value="120"></datalist>
+<details><summary>Ещё настройки</summary>
+<label>Тип<select id="kind"><option value="long">Без коротких (дольше 3 минут)</option><option value="all">Все</option><option value="shorts">Только короткие (до 3 минут)</option></select></label>
+<label>Порядок отбора<select id="sort"><option value="popular">Популярные</option><option value="new">Новые</option><option value="relevant">По ключевым словам</option></select></label>
+<label>Ключевые слова<input id="query"></label></details>
+<details id="settings"><summary>API-ключ YouTube</summary><label>YouTube Data API v3. Хранится только в этом браузере.<input type="password" id="key" autocomplete="off"></label></details>
+<p><button id="go">Собрать подборку</button></p>
+</form>
+<p id="status" role="status" aria-live="polite"></p><ul id="choices"></ul>
+<section id="result" hidden><h2 id="total"></h2><div id="tape" aria-hidden="true"></div>
+<p class="row"><button id="update">Обновить подборку</button><button id="save">Сохранить</button><button id="copy">Скопировать ссылки</button></p>
+<textarea id="links" rows="6" hidden aria-label="Ссылки"></textarea><ol id="list"></ol>
+<details><summary>Другие найденные ролики</summary><ul id="rest"></ul></details></section>
+<h2>Сохранённые</h2><ul id="saved"></ul>
+<script src="core.js"></script><script src="youtube.js"></script><script src="app.js"></script>
